@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-primary antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card backdrop-blur-xl border border-border shadow-2xl;
+  }
+  
+  .glass-input {
+    @apply bg-white/5 border border-white/10 text-white placeholder-white/40 focus:outline-none focus:ring-1 focus:border-white/20 transition-all;
+  }
+
+  .btn-primary {
+    @apply bg-white text-black font-medium py-3 px-6 rounded-full hover:bg-gray-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.2)];
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 text-white font-medium py-3 px-6 rounded-full hover:bg-white/20 transition-colors backdrop-blur-md border border-white/10;
+  }
+}
+
+/* Custom Scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Ambient glow effect */
+.ambient-glow {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.4;
+  animation: float 20s ease-in-out infinite alternate;
+}
+
+.glow-orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(250,204,21,0.15) 0%, rgba(0,0,0,0) 70%);
+  top: -200px;
+  right: -200px;
+}
+
+.glow-orb-2 {
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(161,161,170,0.1) 0%, rgba(0,0,0,0) 70%);
+  bottom: -400px;
+  left: -200px;
+  animation-delay: -10s;
+}
+
+/* Typing indicator dots */
+.typing-dot {
+  animation: typing 1.4s infinite ease-in-out both;
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}

@@ -1,0 +1,8 @@
+flask
+flask-cors
+# ibm-watsonx-ai
+chromadb
+numpy
+sentence-transformers
+google-genai
+python-dotenv
